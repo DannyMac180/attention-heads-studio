@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attention Heads Studio — Technical Narrative &amp; Developer Trust</title>
+  <meta name="description" content="Technical narrative, developer trust, and frontier AI editorial for teams building things too real for corporate marketing." />
+  <style>
+    :root {
+      --bg: #FAF9F5;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --muted: #6B7280;
+      --accent: #0F4C5C;
+      --accent-hover: #0B3A47;
+      --rule: #E5E2D9;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    header {
+      padding: 40px 0 24px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .hero {
+      padding: 72px 0 60px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4.8vw, 3.25rem);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 24px;
+      border-radius: 4px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+    }
+
+    .slot-note {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    h2 {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 22px;
+      font-weight: 700;
+    }
+
+    p + p {
+      margin-top: 16px;
+    }
+
+    .lead-statement {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .callout-line {
+      margin-top: 24px;
+      padding-left: 18px;
+      border-left: 3px solid var(--accent);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .offers {
+      display: grid;
+      gap: 24px;
+    }
+
+    .offer-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 28px 30px;
+    }
+
+    .offer-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .offer-card h3 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .offer-price {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .offer-fit {
+      font-style: italic;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+      font-size: 15.5px;
+    }
+
+    .offer-card ul {
+      padding-left: 20px;
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+    }
+
+    .offer-card li + li {
+      margin-top: 8px;
+    }
+
+    .signal-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .signal-list li {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .signal-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .signal-list strong {
+      color: var(--ink);
+    }
+
+    .principles {
+      list-style: none;
+      display: grid;
+      gap: 20px;
+      counter-reset: principle;
+    }
+
+    .principles li {
+      counter-increment: principle;
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .principles li::before {
+      content: "0" counter(principle);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .footer-cta {
+      padding: 64px 0 56px;
+      border-bottom: none;
+    }
+
+    .footer-cta h3 {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-links a.secondary-link {
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+    }
+
+    .footer-links a.secondary-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    footer {
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 0 44px; }
+      section { padding: 40px 0; }
+      .offer-card { padding: 22px 20px; }
+      header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">Attention Heads Studio</a>
+      <nav class="nav-links">
+        <a href="#offers">Offers</a>
+        <a href="#signal">Selected Work</a>
+        <a href="#standard">Standard</a>
+        <a href="#contact">Book Intro</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Independent Editorial &amp; DevRel Studio</div>
+        <h1>Technical narrative and developer trust for frontier AI teams.</h1>
+        <p class="hero-sub">
+          Developers can smell marketing slop from a mile away. We turn deep engineering work
+          into technical essays, launches, and developer narratives that builders actually read,
+          share, and trust.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="mailto:dan@attentionheads.ai?subject=Attention%20Heads%20Studio%20%E2%80%94%2020-min%20Intro">Book a 20-min intro &rarr;</a>
+          <span class="slot-note">Currently booking 2 client slots for Q1.</span>
+        </div>
+      </section>
+
+      <section id="problem">
+        <h2>The Problem</h2>
+        <p class="lead-statement">Most frontier AI companies have the same bottleneck.</p>
+        <p>
+          Your engineers are building something genuinely new—new inference hardware, agent harnesses,
+          eval infrastructure, developer tools—and your public narrative sounds like every other
+          generic AI landing page.
+        </p>
+        <p>
+          Hiring a full-time Head of DevRel or Principal Technical Editor takes 6 months and $300k+,
+          and traditional agencies don&rsquo;t understand how transformers, context windows, or real
+          developer workflows actually work.
+        </p>
+        <p>
+          So your best ideas stay trapped inside Slack threads and founder brains while louder,
+          shallower competitors capture the conversation.
+        </p>
+      </section>
+
+      <section id="what-we-do">
+        <h2>What We Do</h2>
+        <p>
+          Attention Heads Studio is an independent editorial and DevRel studio founded by
+          <strong>Dan McAteer</strong>—Solutions Engineer, contributor to <strong>Latent Space</strong>,
+          and voice to <strong>34,000+ AI builders and founders on X</strong>.
+        </p>
+        <p>
+          We sit directly with founders, CTOs, and research engineers to extract what is genuinely
+          differentiated about your technology—and translate it into durable public artifacts that
+          move technical markets.
+        </p>
+        <p class="callout-line">No fluff. No generic ghostwriting. No hype you can&rsquo;t back up in code.</p>
+      </section>
+
+      <section id="offers">
+        <h2>Ways to Work Together</h2>
+        <div class="offers">
+          <article class="offer-card">
+            <div class="offer-num">01 / FIXED-SCOPE SPRINT</div>
+            <h3>The Flagship Narrative Sprint</h3>
+            <div class="offer-price">$15,000 &ndash; $20,000 &middot; 4&ndash;6 Weeks</div>
+            <p class="offer-fit">For major launches, category repositioning, or putting a stake in the ground.</p>
+            <ul>
+              <li>Deep technical extraction with founders &amp; core engineers</li>
+              <li>1 flagship technical thesis or launch essay (Latent Space caliber)</li>
+              <li>2&ndash;3 supporting technical breakdowns, demos, or architectural posts</li>
+              <li>Developer &amp; X launch distribution playbook</li>
+            </ul>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-num">02 / RECURRING RETAINER</div>
+            <h3>Fractional Editorial &amp; DevRel Partner</h3>
+            <div class="offer-price">$12,500 &ndash; $17,500 / month &middot; 3-Month Minimum</div>
+            <p class="offer-fit">For Series A&ndash;C AI teams who want senior technical narrative leadership without a 6-month executive search.</p>
+            <ul>
+              <li>Weekly 45-minute distillation session with founders / engineering leads</li>
+              <li>2&ndash;4 high-signal technical artifacts per month (essays, teardowns, launch memos, demo scripts)</li>
+              <li>Ongoing DevRel, positioning, and developer-trust review before major announcements ship</li>
+              <li><em>Capped at 2&ndash;3 active studio partners at a time</em></li>
+            </ul>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-num">03 / SELECTIVE</div>
+            <h3>Founding Consigliere</h3>
+            <div class="offer-price">Reduced Retainer + Advisory Equity</div>
+            <p class="offer-fit">Reserved for 1&ndash;2 early-stage technical teams building category-defining work where we have high long-term conviction.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="signal">
+        <h2>Selected Work &amp; Signal</h2>
+        <ul class="signal-list">
+          <li><strong>Latent Space</strong> &mdash; Published technical essays &amp; analysis for AI engineers.</li>
+          <li><strong>Handshake AI</strong> &mdash; Flagship technical editorial engagement ($17.5k sprint).</li>
+          <li><strong>Warp</strong> &mdash; Developer positioning &amp; AI-first launch content.</li>
+          <li><strong>Attention Heads Model Observatory</strong> &mdash; Independent frontier model evaluation &amp; Fault-Line Atlas (<a href="https://observatory.attentionheads.ai">observatory.attentionheads.ai</a>).</li>
+          <li><strong>@daniel_mac8 on X</strong> &mdash; 34,000+ followers across AI researchers, founders, and engineers.</li>
+          <li><strong>Background</strong> &mdash; 7+ years bridging engineering and enterprise buyers across AI &amp; developer platforms (Sourcegraph, Moveworks, Udemy).</li>
+        </ul>
+      </section>
+
+      <section id="standard">
+        <h2>How We Think (Our Editorial Standard)</h2>
+        <ol class="principles">
+          <li><div><strong>Code and reality are the source of truth.</strong> We test the product, read the docs, and talk to the engineers who built it before writing a sentence.</div></li>
+          <li><div><strong>Depth beats volume.</strong> One technical essay that engineers bookmark and send to their team outperforms 30 generic blog posts.</div></li>
+          <li><div><strong>Editorial honesty is the moat.</strong> We don&rsquo;t write things we don&rsquo;t believe—and we&rsquo;ll tell you directly when your positioning sounds like corporate theater.</div></li>
+        </ol>
+      </section>
+
+      <section id="contact" class="footer-cta">
+        <h2>Start a Conversation</h2>
+        <h3>Shipping something real this quarter?</h3>
+        <p>
+          Tell us what you&rsquo;re building and what you&rsquo;re trying to move. If there&rsquo;s a fit,
+          we&rsquo;ll scope it in one 20-minute call—no 40-slide agency pitch deck.
+        </p>
+        <div class="footer-links">
+          <a class="btn-primary" href="mailto:dan@attentionheads.ai?subject=Attention%20Heads%20Studio%20%E2%80%94%2020-min%20Intro">Book a call &rarr;</a>
+          <a class="secondary-link" href="mailto:dan@attentionheads.ai">Email Dan &rarr;</a>
+          <a class="secondary-link" href="https://x.com/daniel_mac8">@daniel_mac8 &rarr;</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Attention Heads Studio LLC</span>
+      <span><a href="https://www.attentionheads.ai">attentionheads.ai</a> &middot; <a href="https://observatory.attentionheads.ai">observatory.attentionheads.ai</a></span>
+    </footer>
+  </div>
+</body>
+</html>
